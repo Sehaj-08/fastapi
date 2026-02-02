@@ -1,0 +1,8 @@
+pip -V ---- for telling the current interpreter , tells to which python your pip is linked to 
+python -c "import sys; print(sys.executable)" --> This tells which python is being used in the terminal     
+
+pip list -- tels the current package in the current folder
+
+ctrl+shift+P --- then type python select interpretor --- for selectung the python which will run your current code
+
+python -c "import psycopg2; print(psycopg2.__version__)" -- check i spsycopg2 is in the python 

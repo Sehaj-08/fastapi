@@ -1,0 +1,40 @@
+Sql 
+insert , select , update , where , delete ss
+
+why we edited the env path 
+Reason - Edit PATH	Add folder to Environment Variables	Adds that folder to the "trusted list" so you can call it from any directory (like C:\fastapi\todo).
+
+
+forign key is a column in relational database which is used for linking two database tables 
+fogirn key references a the primary key of another table 
+
+one thing to notice is we only have forign key in todos table not in users table due to one to many relation
+
+1 === Hashing password 
+passlib and bcrypt make sure you install 4.0.1 version of bcrypt as noly this workd with passbib otherwise error hi error 
+
+
+Uvicorn installed inside a virtual environment
+
+Uses that venv’s Python
+
+Can only see packages installed in that venv
+
+Runs FastAPI with venv packages
+
+✔️ This is what you want.
+
+2️⃣ Uvicorn installed globally
+
+Uses global Python
+
+Can only see global packages
+
+Cannot see venv packages like passlib
+
+✔️ This is why your error happened.
+
+
+the moment one realises that no one is no one's life instantly strats to feel meaningfull worth less i mean what the fuc is this human behavious man ones you will face the responsibilities onse you will face the ral world real challanges the adulthood the lslost time left behind people only memories remain which indicates that onse there was a universe where you were tsome poeple now neither you have thiose people nor they are what they were back then at present no one is what they were back then for some it is a beautiful thing for some this is the phase very there misery began 
+
+imagine you are sitting in a room with dim light weather is cold and being alone in a city doing a job you hate to do where you see no growth no one around no one to help sitting in that room you revwind back to your college days you remember you had time back then you were in a completely safe env with your parents you could grow in=mmensly if you just utilised your time better set priorities didnt got afraid of judgement of people if you did things crrectly even partially back then you would not been in this situaton in which you are now imagine the amount of regret you would feel imagin you mother crying for help not outwardly but inwardly 
