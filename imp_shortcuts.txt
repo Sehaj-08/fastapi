@@ -6,3 +6,6 @@ pip list -- tels the current package in the current folder
 ctrl+shift+P --- then type python select interpretor --- for selectung the python which will run your current code
 
 python -c "import psycopg2; print(psycopg2.__version__)" -- check i spsycopg2 is in the python 
+
+
+pip freeze > requirements.txt --> for genereating a file which will have all the packages installed in this project

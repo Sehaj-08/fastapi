@@ -1,5 +1,5 @@
 from starlette import status
-from fastapi import APIRouter , Depends , HTTPException
+from fastapi import APIRouter , Depends , HTTPException , Request
 from schema import CreateUserReq , Token
 from models import Users
 from typing import Annotated
@@ -9,6 +9,7 @@ from datetime import timedelta , datetime , timezone
 from passlib.context import CryptContext
 from fastapi.security import OAuth2PasswordRequestForm , OAuth2PasswordBearer
 from jose import jwt , JWTError
+from fastapi.templating import Jinja2Templates
 router = APIRouter(
     prefix = "/auth" ,
     tags = ['God give me everything']
@@ -25,7 +26,19 @@ def get_db():
         yield db
     finally:
         db.close()
-    
+
+templates = Jinja2Templates(directory = "templates")
+
+##Pages
+@router.get("/login-page")            #this means the login-page route can be accessed from suth only so type "/auth/login-page"
+def login_render_page(request :Request):
+    return templates.TemplateResponse("login.html" , {"request" : request})
+
+@router.get("/register-page")            #this means the login-page route can be accessed from suth only so type "/auth/login-page"
+def login_register_page(request :Request):
+    return templates.TemplateResponse("register.html" , {"request" : request})
+
+##Endpoints    
 def authen(username:str , password , db):
     user = db.query(Users).filter(Users.username == username).first()
     if not user:
@@ -74,7 +87,7 @@ async def create_user(create_user_req:CreateUserReq , db:Session = Depends(get_d
     db.commit()
     db.refresh(user)
     
-@router.post("/token" , response_model = Token)
+@router.post("/token", response_model = Token)
 async def login_to_get_access_token(db : Annotated[Session , Depends(get_db)] , form_req : Annotated[OAuth2PasswordRequestForm , Depends()]):
     user = authen(form_req.username , form_req.password , db)
     if not user:
@@ -96,3 +109,4 @@ async def get_all_users(db :Session = Depends(get_db)):
 # eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJoYXJzaDA0IiwiaWQiOjYsImV4cCI6MTc2ODI3OTg1NH0.I4AS9vPKNuEqiQaGhU-hsTwF_w3wn9cfg1zEv6eBdKQ' \
 # eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJoYXJzaDA0IiwiaWQiOjYsImV4cCI6MTc2ODI3OTg1NH0.I4AS9vPKNuEqiQaGhU-hsTwF_w3wn9cfg1zEv6eBdKQ' \
 # eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJtZWhhcjA0IiwiaWQiOjUsImV4cCI6MTc2ODI4MDA2N30.5Mk1AZRYyiyElOBtWorXdsT8vCUBEIyTnWZvkC4EDXA' \
+    
